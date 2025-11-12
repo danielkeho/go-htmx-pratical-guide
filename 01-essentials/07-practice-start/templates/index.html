@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn HTMX</title>
+    <link rel="stylesheet" href="/public/main.css" />
+    <script src="/public/htmx.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Manage your course goals</h1>
+      <section>
+        <form id="goal-form">
+          <div>
+            <label for="goal">Goal</label>
+            <input type="text" id="goal" name="goal" />
+          </div>
+          <button type="submit">Add goal</button>
+        </form>
+      </section>
+
+      <section>
+        <ul id="goals">
+          {{ range $index, $goal := .Goals }}
+          <li id="goal-{{ $index }}">
+            <span>{{ $goal }}</span>
+            <button>Remove</button>
+          </li>
+          {{ end }}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
