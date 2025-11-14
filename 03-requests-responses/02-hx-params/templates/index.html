@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn HTMX</title>
+
+    <link rel="icon" href="/images/logo.png" />
+    <link rel="stylesheet" href="/public/main.css" />
+    <script src="/public/htmx.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <main>
+      <form hx-post="/login">
+        <div>
+          <img src="/public/images/auth-icon.jpg" alt="A lock icon" />
+        </div>
+
+        <div class="control">
+          <label for="email">Email</label>
+          <input
+            hx-post="/validate"
+            hx-target="next p"
+            hx-params="email"
+            type="email"
+            name="email"
+            id="email"
+          />
+          <p class="error"></p>
+        </div>
+        <div class="control">
+          <label for="password">Password</label>
+          <input
+            hx-post="/validate"
+            hx-target="next p"
+            hx-params="password"
+            type="password"
+            name="password"
+            id="password"
+          />
+          <p class="error"></p>
+        </div>
+
+        <p>
+          <button type="submit">Login</button>
+        </p>
+      </form>
+    </main>
+  </body>
+</html>
